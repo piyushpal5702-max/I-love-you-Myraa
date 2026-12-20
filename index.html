@@ -4,8 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050307">
-
 <title>For Myraa ♡</title>
 
 <style>
@@ -16,241 +14,145 @@
 }
 
 body {
-  background: #050307;
-  color: white;
+  background: #030203;
   overflow: hidden;
   font-family: Georgia, serif;
 }
 
-.stage {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
+.scene {
+  width: 100vw;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at center,
-      #25101e 0%,
-      #100710 45%,
-      #030204 100%
-    );
+  position: relative;
+  background: radial-gradient(ellipse, #1b0710, #030203 70%);
 }
 
-#canvas {
-  position: absolute;
-  inset: 0;
+.camera {
+  width: min(100vw, 66.67dvh);
+  aspect-ratio: 2 / 3;
+  position: relative;
+  flex-shrink: 0;
+  animation: cameraMove 16s ease-in-out infinite;
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+
+#portrait {
   width: 100%;
   height: 100%;
-  z-index: 1;
-}
-
-.glow {
-  position: absolute;
-  width: 70vw;
-  height: 70vw;
-  max-width: 550px;
-  max-height: 550px;
-  border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    #ff398d30,
-    transparent 70%
-  );
-
-  filter: blur(35px);
-  animation: floatingGlow 8s infinite alternate ease-in-out;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.scan {
-  position: absolute;
-  top: -40%;
-  left: -100%;
-  width: 70%;
-  height: 180%;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #ff398d12,
-    #ff8abd55,
-    #ff398d12,
-    transparent
-  );
-
-  transform: rotate(20deg);
-  filter: blur(15px);
-  animation: lightSweep 6s 2s infinite linear;
-
-  pointer-events: none;
-  z-index: 3;
-}
-
-.headline {
-  position: absolute;
-  top: 7%;
-  width: 90%;
-  text-align: center;
-
-  font-size: clamp(15px, 4vw, 23px);
-  font-style: italic;
-  letter-spacing: 2px;
-
-  color: #ffe0ed;
-  text-shadow: 0 0 15px #ff4f9c;
-
-  opacity: 0;
-  z-index: 5;
-}
-
-.message {
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  width: 90%;
-  text-align: center;
-
-  font-size: clamp(30px, 8vw, 58px);
-  line-height: 1.35;
-
-  color: #fff0d4;
-
-  text-shadow:
-    0 0 10px #ff77ae,
-    0 0 25px #ff398d,
-    0 0 50px #ff398d;
-
-  opacity: 0;
-  z-index: 5;
-}
-
-.final {
-  position: absolute;
-  bottom: 14%;
-  width: 90%;
-
-  text-align: center;
-  font-style: italic;
-
-  font-size: clamp(17px, 4.5vw, 25px);
-  line-height: 1.6;
-
-  color: #ffe4ef;
-
-  text-shadow:
-    0 0 10px #ff4d98,
-    0 0 25px #ff398d;
-
-  opacity: 0;
-  z-index: 5;
-}
-
-.signature {
   display: block;
-  margin-top: 12px;
-  font-size: .8em;
-  color: #ffb5d0;
 }
 
-.hint {
+.title {
   position: absolute;
-  bottom: 85px;
-  width: 100%;
-
+  z-index: 5;
+  color: #ffe5ef;
+  font-size: clamp(35px, 9vw, 75px);
+  letter-spacing: 7px;
   text-align: center;
-  font: 12px Arial;
-  color: #cba8b8;
-
-  z-index: 6;
+  text-shadow:
+    0 0 10px #ff8ab8,
+    0 0 30px #ff267a,
+    0 0 65px #ff267a;
+  white-space: nowrap;
+  animation: titleMove 16s ease-in-out infinite;
 }
 
-.controls {
+.subtitle {
   position: absolute;
-  bottom: 20px;
-
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-
-  width: 100%;
-  z-index: 10;
+  bottom: 9%;
+  color: #f5c4d5;
+  letter-spacing: 4px;
+  font-size: 11px;
+  opacity: 0;
+  animation: subtitleMove 16s ease-in-out infinite;
 }
 
-.btn {
-  padding: 11px 18px;
-
-  border: 1px solid #d878a4;
-  border-radius: 30px;
-
-  background: #190c17;
-  color: #ffe4ef;
-
-  font-size: 13px;
-  cursor: pointer;
-
-  transition: .3s;
-}
-
-.btn:active {
-  transform: scale(.95);
-  background: #5a183c;
-}
-
-.fade-in {
-  animation: fadeIn 2s forwards;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    filter: blur(8px);
-  }
-  to {
+@keyframes titleMove {
+  0%, 10% {
     opacity: 1;
-    filter: blur(0);
+    transform: scale(1);
+  }
+
+  13%, 82% {
+    opacity: 0;
+    transform: scale(.65);
+  }
+
+  89%, 96% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
-@keyframes floatingGlow {
-  from {
-    transform: translate(-15vw, -5vh);
+@keyframes cameraMove {
+  /* Full portrait reveal */
+  0%, 10% {
+    opacity: 0;
+    transform: scale(2.5);
+    transform-origin: 47% 18%;
   }
-  to {
-    transform: translate(15vw, 8vh);
+
+  14% {
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: 50% 50%;
+  }
+
+  /* Eyes */
+  31%, 39% {
+    transform: scale(3.1);
+    transform-origin: 43% 19%;
+  }
+
+  /* Lips */
+  48% {
+    transform: scale(3.5);
+    transform-origin: 48% 27%;
+  }
+
+  /* Hair */
+  60% {
+    transform: scale(2.5);
+    transform-origin: 29% 43%;
+  }
+
+  /* Back and shoulder */
+  72% {
+    transform: scale(2.2);
+    transform-origin: 38% 59%;
+  }
+
+  /* Zoom out */
+  82%, 87% {
+    transform: scale(1);
+    transform-origin: 50% 50%;
+  }
+
+  /* Loop transition */
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+    transform-origin: 47% 18%;
   }
 }
 
-@keyframes lightSweep {
-  from {
-    left: -100%;
-  }
-  to {
-    left: 150%;
-  }
-}
-
-@media (max-width: 500px) {
-  .headline {
-    top: 5%;
-  }
-
-  .final {
-    bottom: 13%;
-  }
+@keyframes subtitleMove {
+  14%, 78% { opacity: .8; }
+  0%, 10%, 85%, 100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glow, .scan {
-    animation: none;
+  .camera, .title, .subtitle {
+    animation-duration: 32s;
   }
 }
 </style>
@@ -258,57 +160,26 @@ body {
 
 <body>
 
-<main class="stage" id="stage">
+<div class="scene">
 
-  <canvas id="canvas"></canvas>
-
-  <div class="glow"></div>
-  <div class="scan"></div>
-
-  <div class="headline" id="headline">
-    A thousand languages, one feeling ♡
+  <div class="camera">
+    <canvas id="portrait"></canvas>
   </div>
 
-  <div class="message" id="message">
-    I LOVE YOU<br>
-    MYRAA ♡
-  </div>
+  <div class="title">I LOVE YOU</div>
 
-  <div class="final" id="final">
-    Goosebumps till my last breath.
+  <div class="subtitle">MYRAA ♡</div>
 
-    <span class="signature">
-      Forever yours, Myraa ♡
-    </span>
-  </div>
-
-  <div class="hint" id="hint">
-    Made with love, just for you ♡
-  </div>
-
-  <div class="controls">
-
-    <button class="btn" onclick="replay()">
-      ↻ Replay
-    </button>
-
-    <button class="btn" onclick="fullscreen()">
-      ⛶ Fullscreen
-    </button>
-
-  </div>
-
-</main>
+</div>
 
 <script>
+const canvas = document.getElementById("portrait");
+const ctx = canvas.getContext("2d");
 
-// ========================================
-// 1. MULTILINGUAL LOVE PHRASES
-// ========================================
+const photo = new Image();
+photo.src = "./myraa.jpg";
 
-const phrases = [
-
-  // English and European
+const phrases = [ // English and European
   "I love you",
   "I adore you",
   "You are my everything",
@@ -453,93 +324,37 @@ const phrases = [
   "S'agapó"
 ];
 
-
-// ========================================
-// 2. CANVAS SETUP
-// ========================================
-
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-
-const photo = new Image();
-
-let W = 0;
-let H = 0;
-let DPR = 1;
-let imageReady = false;
-
-
-// ========================================
-// 3. LOAD MYRAA'S PHOTO
-// ========================================
-
-photo.onload = () => {
-  imageReady = true;
-  resize();
-  drawPortrait();
-};
-
-photo.onerror = () => {
-  console.error(
-    "Photo not found. Check that myraa.jpg is beside index.html"
-  );
-  drawFallback();
-};
-
-photo.src = "./myraa.jpg";
-
-
-// ========================================
-// 4. RESPONSIVE CANVAS
-// ========================================
-
-function resize() {
-
-  W = window.innerWidth;
-  H = window.innerHeight;
-
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvas.width = W * DPR;
-  canvas.height = H * DPR;
-
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-  if (imageReady) {
-    drawPortrait();
-  }
-}
-
-window.addEventListener("resize", resize);
-
-
-// ========================================
-// 5. TEXT MOSAIC PORTRAIT
-// ========================================
-
 function drawPortrait() {
+  if (!photo.complete || !photo.naturalWidth) return;
 
-  if (!imageReady) return;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
 
-  ctx.clearRect(0, 0, W, H);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  // Fit complete portrait inside the screen
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
 
   const scale = Math.min(
-    W * 0.88 / photo.width,
-    H * 0.72 / photo.height
+    width / photo.width,
+    height / photo.height
   );
 
   const imageW = photo.width * scale;
   const imageH = photo.height * scale;
 
-  const offsetX = (W - imageW) / 2;
-  const offsetY = (H - imageH) / 2;
+  const offsetX = (width - imageW) / 2;
+  const offsetY = (height - imageH) / 2;
 
-  // Temporary canvas for pixel sampling
+  // Subtle original photo underneath for clarity
+  ctx.globalAlpha = 0.28;
+  ctx.drawImage(photo, offsetX, offsetY, imageW, imageH);
+  ctx.globalAlpha = 1;
 
   const offscreen = document.createElement("canvas");
-
   offscreen.width = photo.width;
   offscreen.height = photo.height;
 
@@ -547,209 +362,64 @@ function drawPortrait() {
     willReadFrequently: true
   });
 
-  offCtx.drawImage(
-    photo,
-    0,
-    0,
-    photo.width,
-    photo.height
-  );
+  offCtx.drawImage(photo, 0, 0);
 
   const pixels = offCtx.getImageData(
-    0,
-    0,
-    photo.width,
-    photo.height
+    0, 0, photo.width, photo.height
   ).data;
 
-  // Character spacing
-
-  const step = Math.max(12, 7 / scale);
+  const cell = 8;
+  const step = cell / scale;
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  ctx.font = `${cell * 0.9}px Arial`;
+
+  let count = 0;
 
   for (let y = 0; y < photo.height; y += step) {
-
     for (let x = 0; x < photo.width; x += step) {
 
-      const index =
-        (Math.floor(y) * photo.width + Math.floor(x)) * 4;
+      const px = Math.floor(x);
+      const py = Math.floor(y);
+      const i = (py * photo.width + px) * 4;
 
-      const red = pixels[index];
-      const green = pixels[index + 1];
-      const blue = pixels[index + 2];
+      const r = pixels[i];
+      const g = pixels[i + 1];
+      const b = pixels[i + 2];
 
       const brightness =
-        (red * 0.299 +
-         green * 0.587 +
-         blue * 0.114);
+        0.299 * r + 0.587 * g + 0.114 * b;
 
-      // Remove very dark background pixels
+      if (brightness < 24) continue;
 
-      if (brightness < 25) continue;
+      const phrase = phrases[
+        Math.floor(count / 5) % phrases.length
+      ];
 
-      // Choose random language
-
-      const phrase =
-        phrases[Math.floor(Math.random() * phrases.length)];
-
-      const chars = [...phrase];
-
-      const character =
-        chars[Math.floor(Math.random() * chars.length)];
-
-      const opacity = Math.min(
-        0.95,
-        0.18 + brightness / 300
-      );
-
-      const fontSize = Math.max(
-        5,
-        step * scale * 0.95
-      );
-
-      ctx.font = `${fontSize}px Georgia`;
-
-      // Preserve sampled portrait colours
+      const char = phrase[count % phrase.length];
 
       ctx.fillStyle =
-        `rgba(
-          ${Math.min(255, red + 35)},
-          ${Math.max(70, green)},
-          ${Math.min(255, blue + 45)},
-          ${opacity}
-        )`;
-
-      ctx.shadowColor = "#ff4d98";
-      ctx.shadowBlur = 2;
+        `rgba(${Math.min(255,r+25)},${Math.min(255,g+8)},${Math.min(255,b+30)},0.95)`;
 
       ctx.fillText(
-        character,
+        char,
         offsetX + x * scale,
         offsetY + y * scale
       );
 
+      count++;
     }
   }
-
-  ctx.shadowBlur = 0;
-
 }
 
+photo.onload = drawPortrait;
 
-// ========================================
-// 6. FALLBACK IF PHOTO IS MISSING
-// ========================================
+photo.onerror = () => {
+  console.error("Could not load myraa.jpg");
+};
 
-function drawFallback() {
-
-  ctx.clearRect(0, 0, W, H);
-
-  ctx.textAlign = "center";
-
-  for (let y = 0; y < H; y += 15) {
-
-    const phrase =
-      phrases[Math.floor(Math.random() * phrases.length)];
-
-    ctx.font = "12px Georgia";
-    ctx.fillStyle = "#ff9cbd";
-
-    ctx.fillText(
-      phrase,
-      W / 2,
-      y,
-      W * 0.9
-    );
-  }
-
-  ctx.font = `${Math.min(180, W * 0.4)}px Georgia`;
-  ctx.fillStyle = "#ff7aaa";
-  ctx.fillText("♡", W / 2, H / 2);
-
-}
-
-
-// ========================================
-// 7. ANIMATION TIMELINE
-// ========================================
-
-let animationTimers = [];
-
-function replay() {
-
-  // Clear previous animation timers
-
-  animationTimers.forEach(clearTimeout);
-  animationTimers = [];
-
-  const headline = document.getElementById("headline");
-  const message = document.getElementById("message");
-  const final = document.getElementById("final");
-  const hint = document.getElementById("hint");
-
-  // Reset all messages
-
-  [headline, message, final].forEach(element => {
-    element.classList.remove("fade-in");
-    element.style.opacity = "0";
-  });
-
-  hint.style.opacity = "1";
-
-  // Restart animations
-
-  void document.body.offsetWidth;
-
-  // First message
-
-  animationTimers.push(setTimeout(() => {
-    headline.classList.add("fade-in");
-  }, 1000));
-
-  // Main romantic message
-
-  animationTimers.push(setTimeout(() => {
-    message.classList.add("fade-in");
-  }, 5000));
-
-  // Final message
-
-  animationTimers.push(setTimeout(() => {
-    final.classList.add("fade-in");
-  }, 9000));
-
-  // Show controls again
-
-  animationTimers.push(setTimeout(() => {
-    hint.style.opacity = "0";
-  }, 12000));
-
-}
-
-function fullscreen() {
-
-  if (!document.fullscreenElement) {
-
-    document.documentElement.requestFullscreen?.();
-
-  } else {
-
-    document.exitFullscreen?.();
-
-  }
-
-}
-
-
-// ========================================
-// 8. START
-// ========================================
-
-resize();
-replay();
-
+window.addEventListener("resize", drawPortrait);
 </script>
 
 </body>

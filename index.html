@@ -368,12 +368,12 @@ function drawPortrait() {
     0, 0, photo.width, photo.height
   ).data;
 
-  const cell = 8;
+  const cell = 4;
   const step = cell / scale;
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `${cell * 0.9}px Arial`;
+  ctx.font = `${cell * 0.85}px Arial`;
 
   let count = 0;
 
@@ -394,7 +394,7 @@ function drawPortrait() {
       if (brightness < 24) continue;
 
       const phrase = phrases[
-        Math.floor(count / 5) % phrases.length
+        Math.floor(count / 12) % phrases.length
       ];
 
       const char = phrase[count % phrase.length];

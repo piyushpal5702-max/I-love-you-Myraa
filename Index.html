@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050307">
+
+<title>For Myraa ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050307;
+  color: white;
+  overflow: hidden;
+  font-family: Georgia, serif;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #25101e 0%,
+      #100710 45%,
+      #030204 100%
+    );
+}
+
+#canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.glow {
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  max-width: 550px;
+  max-height: 550px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #ff398d30,
+    transparent 70%
+  );
+
+  filter: blur(35px);
+  animation: floatingGlow 8s infinite alternate ease-in-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scan {
+  position: absolute;
+  top: -40%;
+  left: -100%;
+  width: 70%;
+  height: 180%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff398d12,
+    #ff8abd55,
+    #ff398d12,
+    transparent
+  );
+
+  transform: rotate(20deg);
+  filter: blur(15px);
+  animation: lightSweep 6s 2s infinite linear;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+.headline {
+  position: absolute;
+  top: 7%;
+  width: 90%;
+  text-align: center;
+
+  font-size: clamp(15px, 4vw, 23px);
+  font-style: italic;
+  letter-spacing: 2px;
+
+  color: #ffe0ed;
+  text-shadow: 0 0 15px #ff4f9c;
+
+  opacity: 0;
+  z-index: 5;
+}
+
+.message {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 90%;
+  text-align: center;
+
+  font-size: clamp(30px, 8vw, 58px);
+  line-height: 1.35;
+
+  color: #fff0d4;
+
+  text-shadow:
+    0 0 10px #ff77ae,
+    0 0 25px #ff398d,
+    0 0 50px #ff398d;
+
+  opacity: 0;
+  z-index: 5;
+}
+
+.final {
+  position: absolute;
+  bottom: 14%;
+  width: 90%;
+
+  text-align: center;
+  font-style: italic;
+
+  font-size: clamp(17px, 4.5vw, 25px);
+  line-height: 1.6;
+
+  color: #ffe4ef;
+
+  text-shadow:
+    0 0 10px #ff4d98,
+    0 0 25px #ff398d;
+
+  opacity: 0;
+  z-index: 5;
+}
+
+.signature {
+  display: block;
+  margin-top: 12px;
+  font-size: .8em;
+  color: #ffb5d0;
+}
+
+.hint {
+  position: absolute;
+  bottom: 85px;
+  width: 100%;
+
+  text-align: center;
+  font: 12px Arial;
+  color: #cba8b8;
+
+  z-index: 6;
+}
+
+.controls {
+  position: absolute;
+  bottom: 20px;
+
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  z-index: 10;
+}
+
+.btn {
+  padding: 11px 18px;
+
+  border: 1px solid #d878a4;
+  border-radius: 30px;
+
+  background: #190c17;
+  color: #ffe4ef;
+
+  font-size: 13px;
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.btn:active {
+  transform: scale(.95);
+  background: #5a183c;
+}
+
+.fade-in {
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes floatingGlow {
+  from {
+    transform: translate(-15vw, -5vh);
+  }
+  to {
+    transform: translate(15vw, 8vh);
+  }
+}
+
+@keyframes lightSweep {
+  from {
+    left: -100%;
+  }
+  to {
+    left: 150%;
+  }
+}
+
+@media (max-width: 500px) {
+  .headline {
+    top: 5%;
+  }
+
+  .final {
+    bottom: 13%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .scan {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="stage" id="stage">
+
+  <canvas id="canvas"></canvas>
+
+  <div class="glow"></div>
+  <div class="scan"></div>
+
+  <div class="headline" id="headline">
+    A thousand languages, one feeling ♡
+  </div>
+
+  <div class="message" id="message">
+    I LOVE YOU<br>
+    MYRAA ♡
+  </div>
+
+  <div class="final" id="final">
+    Goosebumps till my last breath.
+
+    <span class="signature">
+      Forever yours, Myraa ♡
+    </span>
+  </div>
+
+  <div class="hint" id="hint">
+    Made with love, just for you ♡
+  </div>
+
+  <div class="controls">
+
+    <button class="btn" onclick="replay()">
+      ↻ Replay
+    </button>
+
+    <button class="btn" onclick="fullscreen()">
+      ⛶ Fullscreen
+    </button>
+
+  </div>
+
+</main>
+
+<script>
+
+// ========================================
+// 1. MULTILINGUAL LOVE PHRASES
+// ========================================
+
+const phrases = [
+
+  // English and European
+  "I love you",
+  "I adore you",
+  "You are my everything",
+  "Te amo",
+  "Te quiero",
+  "Je t'aime",
+  "Ich liebe dich",
+  "Ti amo",
+  "Eu te amo",
+  "Ik hou van jou",
+  "Jag älskar dig",
+  "Jeg elsker deg",
+  "Jeg elsker dig",
+  "Kocham cię",
+  "Miluji tě",
+  "Ľúbim ťa",
+  "Szeretlek",
+  "Σ' αγαπώ",
+  "Я тебя люблю",
+  "Я кохаю тебе",
+  "Обичам те",
+  "Volim te",
+  "Ljubim te",
+  "Të dua",
+  "Te iubesc",
+  "T'estimo",
+  "Mi amas vin",
+  "Ma armastan sind",
+  "Es mīlu tevi",
+  "Miluji tě",
+  "Aš tave myliu",
+  "Rwy'n dy garu di",
+  "Tha gaol agam ort",
+  "Inħobbok",
+  "Amo-te",
+
+  // Indian languages
+  "मैं तुमसे प्यार करता हूँ",
+  "मैं तुमसे प्यार करती हूँ",
+  "मुझे तुमसे प्यार है",
+  "আমি তোমাকে ভালোবাসি",
+  "আমি তোমায় ভালোবাসি",
+  "હું તને પ્રેમ કરું છું",
+  "நான் உன்னை காதலிக்கிறேன்",
+  "நான் உன்னை நேசிக்கிறேன்",
+  "నేను నిన్ను ప్రేమిస్తున్నాను",
+  "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+  "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+  "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦੀ ਹਾਂ",
+  "मला तुझ्यावर प्रेम आहे",
+  "ମୁଁ ତୁମକୁ ଭଲ ପାଏ",
+  "মই তোমাক ভাল পাওঁ",
+  "म तिमीलाई माया गर्छु",
+  "म्हाका तुजो मोग आसा",
+  "હું તમને પ્રેમ કરું છું",
+  "میں تم سے محبت کرتا ہوں",
+  "میں تم سے محبت کرتی ہوں",
+  "ഞാൻ നിന്നെ ഇഷ്ടപ്പെടുന്നു",
+  "నేను నిన్ను ప్రేమిస్తున్నాను",
+
+  // East Asian languages
+  "我爱你",
+  "愛してる",
+  "愛しています",
+  "사랑해",
+  "사랑합니다",
+  "我愛你",
+  "我喜欢你",
+  "あなたが大好き",
+  "너를 사랑해",
+
+  // Middle Eastern languages
+  "أحبك",
+  "أحبك كثيراً",
+  "אני אוהב אותך",
+  "אני אוהבת אותך",
+  "دوستت دارم",
+  "من عاشق تو هستم",
+  "Ez ji te hez dikim",
+  "أحبك يا حبيبتي",
+
+  // African languages
+  "Ngiyakuthanda",
+  "Ndinokuda",
+  "Mo nifẹ rẹ",
+  "A hụrụ m gị n'anya",
+  "Nakupenda",
+  "Nalingi yo",
+  "Ke a go rata",
+  "Wo medɔ",
+  "Ina son ka",
+  "Ina son ki",
+  "Ndagukunda",
+  "Ek het jou lief",
+  "Nkwagala",
+  "Mwen renmen ou",
+  "Naku penda",
+  "Ndiyakuthanda",
+  "Mon amour",
+  "Amo-te",
+
+  // Southeast Asian languages
+  "Mahal kita",
+  "Aku cinta kamu",
+  "Saya cinta padamu",
+  "ฉันรักคุณ",
+  "ผมรักคุณ",
+  "Tôi yêu bạn",
+  "ខ្ញុំស្រឡាញ់អ្នក",
+  "ຂ້ອຍຮັກເຈົ້າ",
+  "မင်းကိုချစ်တယ်",
+  "Saya sayang awak",
+  "Aku sayang kamu",
+  "Kita sayang kamu",
+
+  // Pacific languages
+  "Aloha au iā ʻoe",
+  "Au domoni iko",
+  "Aroha ahau ki a koe",
+  "Ou te alofa ia te oe",
+  "Ua here vau ia oe",
+
+  // Other languages
+  "Te quiero mucho",
+  "Ti voglio bene",
+  "Je t'adore",
+  "Seni seviyorum",
+  "Mən səni sevirəm",
+  "Ես սիրում եմ քեզ",
+  "მიყვარხარ",
+  "Ljubim te",
+  "Nakupenda sana",
+  "Mi luv yuh",
+  "Mwen renmen ou anpil",
+  "Amo-te muito",
+  "Jeg elsker deg",
+  "Ik hou van jou",
+  "Ya tebya lyublyu",
+  "Te sakam",
+  "Volim te puno",
+  "S'agapó"
+];
+
+
+// ========================================
+// 2. CANVAS SETUP
+// ========================================
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const photo = new Image();
+
+let W = 0;
+let H = 0;
+let DPR = 1;
+let imageReady = false;
+
+
+// ========================================
+// 3. LOAD MYRAA'S PHOTO
+// ========================================
+
+photo.onload = () => {
+  imageReady = true;
+  resize();
+  drawPortrait();
+};
+
+photo.onerror = () => {
+  console.error(
+    "Photo not found. Check that myraa.jpg is beside index.html"
+  );
+  drawFallback();
+};
+
+photo.src = "./myraa.jpg";
+
+
+// ========================================
+// 4. RESPONSIVE CANVAS
+// ========================================
+
+function resize() {
+
+  W = window.innerWidth;
+  H = window.innerHeight;
+
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  if (imageReady) {
+    drawPortrait();
+  }
+}
+
+window.addEventListener("resize", resize);
+
+
+// ========================================
+// 5. TEXT MOSAIC PORTRAIT
+// ========================================
+
+function drawPortrait() {
+
+  if (!imageReady) return;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Fit complete portrait inside the screen
+
+  const scale = Math.min(
+    W * 0.88 / photo.width,
+    H * 0.72 / photo.height
+  );
+
+  const imageW = photo.width * scale;
+  const imageH = photo.height * scale;
+
+  const offsetX = (W - imageW) / 2;
+  const offsetY = (H - imageH) / 2;
+
+  // Temporary canvas for pixel sampling
+
+  const offscreen = document.createElement("canvas");
+
+  offscreen.width = photo.width;
+  offscreen.height = photo.height;
+
+  const offCtx = offscreen.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  offCtx.drawImage(
+    photo,
+    0,
+    0,
+    photo.width,
+    photo.height
+  );
+
+  const pixels = offCtx.getImageData(
+    0,
+    0,
+    photo.width,
+    photo.height
+  ).data;
+
+  // Character spacing
+
+  const step = Math.max(12, 7 / scale);
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  for (let y = 0; y < photo.height; y += step) {
+
+    for (let x = 0; x < photo.width; x += step) {
+
+      const index =
+        (Math.floor(y) * photo.width + Math.floor(x)) * 4;
+
+      const red = pixels[index];
+      const green = pixels[index + 1];
+      const blue = pixels[index + 2];
+
+      const brightness =
+        (red * 0.299 +
+         green * 0.587 +
+         blue * 0.114);
+
+      // Remove very dark background pixels
+
+      if (brightness < 25) continue;
+
+      // Choose random language
+
+      const phrase =
+        phrases[Math.floor(Math.random() * phrases.length)];
+
+      const chars = [...phrase];
+
+      const character =
+        chars[Math.floor(Math.random() * chars.length)];
+
+      const opacity = Math.min(
+        0.95,
+        0.18 + brightness / 300
+      );
+
+      const fontSize = Math.max(
+        5,
+        step * scale * 0.95
+      );
+
+      ctx.font = `${fontSize}px Georgia`;
+
+      // Preserve sampled portrait colours
+
+      ctx.fillStyle =
+        `rgba(
+          ${Math.min(255, red + 35)},
+          ${Math.max(70, green)},
+          ${Math.min(255, blue + 45)},
+          ${opacity}
+        )`;
+
+      ctx.shadowColor = "#ff4d98";
+      ctx.shadowBlur = 2;
+
+      ctx.fillText(
+        character,
+        offsetX + x * scale,
+        offsetY + y * scale
+      );
+
+    }
+  }
+
+  ctx.shadowBlur = 0;
+
+}
+
+
+// ========================================
+// 6. FALLBACK IF PHOTO IS MISSING
+// ========================================
+
+function drawFallback() {
+
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.textAlign = "center";
+
+  for (let y = 0; y < H; y += 15) {
+
+    const phrase =
+      phrases[Math.floor(Math.random() * phrases.length)];
+
+    ctx.font = "12px Georgia";
+    ctx.fillStyle = "#ff9cbd";
+
+    ctx.fillText(
+      phrase,
+      W / 2,
+      y,
+      W * 0.9
+    );
+  }
+
+  ctx.font = `${Math.min(180, W * 0.4)}px Georgia`;
+  ctx.fillStyle = "#ff7aaa";
+  ctx.fillText("♡", W / 2, H / 2);
+
+}
+
+
+// ========================================
+// 7. ANIMATION TIMELINE
+// ========================================
+
+let animationTimers = [];
+
+function replay() {
+
+  // Clear previous animation timers
+
+  animationTimers.forEach(clearTimeout);
+  animationTimers = [];
+
+  const headline = document.getElementById("headline");
+  const message = document.getElementById("message");
+  const final = document.getElementById("final");
+  const hint = document.getElementById("hint");
+
+  // Reset all messages
+
+  [headline, message, final].forEach(element => {
+    element.classList.remove("fade-in");
+    element.style.opacity = "0";
+  });
+
+  hint.style.opacity = "1";
+
+  // Restart animations
+
+  void document.body.offsetWidth;
+
+  // First message
+
+  animationTimers.push(setTimeout(() => {
+    headline.classList.add("fade-in");
+  }, 1000));
+
+  // Main romantic message
+
+  animationTimers.push(setTimeout(() => {
+    message.classList.add("fade-in");
+  }, 5000));
+
+  // Final message
+
+  animationTimers.push(setTimeout(() => {
+    final.classList.add("fade-in");
+  }, 9000));
+
+  // Show controls again
+
+  animationTimers.push(setTimeout(() => {
+    hint.style.opacity = "0";
+  }, 12000));
+
+}
+
+function fullscreen() {
+
+  if (!document.fullscreenElement) {
+
+    document.documentElement.requestFullscreen?.();
+
+  } else {
+
+    document.exitFullscreen?.();
+
+  }
+
+}
+
+
+// ========================================
+// 8. START
+// ========================================
+
+resize();
+replay();
+
+</script>
+
+</body>
+</html>
